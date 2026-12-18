@@ -514,3 +514,62 @@ Output:
 ```text
 devops
 ```
+---
+# 24. SED (Stream Editor)
+
+## 24.1 What is sed?
+
+`sed` stands for Stream Editor.
+
+It is a Linux command used to search, replace, delete and print text from files.
+
+**Why do we use sed in DevOps?**
+
+- To update configuration files.
+- To replace development values with production values.
+- To modify Kubernetes YAML files.
+- To delete unwanted lines from files.
+- To automate text changes using shell scripts.
+
+## 24.2 Basic Syntax
+
+```bash
+sed 'command' filename
+```
+
+Example:
+
+```bash
+sed 's/development/production/' server.txt
+```
+
+This replaces the first occurrence of `development` on each line with `production`.
+
+**Important:** By default, sed displays modified output but does not change the original file.
+
+## 24.3 Substitution (s)
+
+The `s` command is used to replace text.
+
+Syntax:
+
+```bash
+sed 's/old_text/new_text/' filename
+```
+
+Example:
+
+```bash
+sed 's/testing/production/' app.conf
+```
+
+This replaces the first matching occurrence on each line.
+
+## 24.4 In-place Editing (-i)
+
+The `-i` option modifies the original file directly.
+
+Example:
+
+```bash
+sed -i 's/development/production
