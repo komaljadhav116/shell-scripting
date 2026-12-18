@@ -572,4 +572,150 @@ The `-i` option modifies the original file directly.
 Example:
 
 ```bash
-sed -i 's/development/production
+sed -i 's/development/production/' deployment.yaml
+```
+
+Verify the changes:
+
+```bash
+cat deployment.yaml
+```
+
+**Difference:**
+
+```bash
+sed 's/dev/prod/' app.conf
+```
+Displays modified output only.
+
+```bash
+sed -i 's/dev/prod/' app.conf
+```
+Modifies the original file.
+
+## 24.5 Global Replacement (g)
+
+By default, `sed` replaces only the first matching occurrence on each line.
+
+The `g` option replaces all matching occurrences on each line.
+
+Example file:
+
+```text
+docker docker jenkins
+docker nginx docker
+```
+
+Without `g`:
+
+```bash
+sed 's/docker/kubernetes/' server.txt
+```
+
+Output:
+
+```text
+kubernetes docker jenkins
+kubernetes nginx docker
+```
+
+With `g`:
+
+```bash
+sed 's/docker/kubernetes/g' server.txt
+```
+
+Output:
+
+```text
+kubernetes kubernetes jenkins
+kubernetes nginx kubernetes
+```
+
+**Remember:**
+- `s` = first matching occurrence per line.
+- `g` = all matching occurrences per line.
+
+## 24.6 Delete Lines (d)
+
+The `d` command deletes lines from the output.
+
+**Delete a specific line:**
+
+```bash
+sed '3d' server.txt
+```
+
+This deletes line number 3 from the displayed output.
+
+**Permanently delete a specific line:**
+
+```bash
+sed -i '3d' server.txt
+```
+
+This modifies the original file.
+
+**Delete lines containing a specific word:**
+
+```bash
+sed '/docker/d' server.txt
+```
+
+This deletes entire lines containing `docker` from the displayed output.
+
+**Permanently delete matching lines:**
+
+```bash
+sed -i '/testing/d' app.conf
+```
+
+This removes every line containing `testing` from the original file.
+
+## 24.7 Print Specific Lines (p)
+
+The `p` command is used to print selected lines.
+
+Syntax:
+
+```bash
+sed -n 'line_numberp' filename
+```
+
+Example:
+
+```bash
+sed -n '2p' server.txt
+```
+
+This displays only line number 2.
+
+**Remember:**
+- `-n` suppresses normal output.
+- `p` prints the selected line.
+
+## 24.8 Practical DevOps Examples
+
+**1. Change Kubernetes namespace:**
+
+```bash
+sed -i 's/namespace: development/namespace: production/' deployment.yaml
+```
+
+**2. Change application port:**
+
+```bash
+sed -i 's/8080/9090/' application.properties
+```
+
+**3. Replace all occurrences of an environment name:**
+
+```bash
+sed -i 's/testing/production/g' app.conf
+```
+
+**4. Delete unwanted configuration lines:**
+
+```bash
+sed -i '/debug=true/d' app.conf
+```
