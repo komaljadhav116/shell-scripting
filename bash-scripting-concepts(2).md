@@ -382,6 +382,67 @@ done
 
 ---
 
+### 21.1 PS3 – Special Bash Variable
+
+`PS3` is a special Bash variable used with the `select` statement.
+
+It defines the prompt message displayed below the numbered menu, asking the user to select an option.
+
+**Example:**
+
+```bash
+#!/bin/bash
+
+PS3="Select your server: "
+
+select server in nginx docker jenkins exit
+do
+    case "$server" in
+        nginx)
+            echo "Checking Nginx"
+            ;;
+        docker)
+            echo "Checking Docker"
+            ;;
+        jenkins)
+            echo "Checking Jenkins"
+            ;;
+        exit)
+            echo "Exiting..."
+            break
+            ;;
+        *)
+            echo "Invalid option"
+            ;;
+    esac
+done
+```
+
+**Output:**
+
+```text
+1) nginx
+2) docker
+3) jenkins
+4) exit
+Select your server:
+```
+
+**Explanation:**
+
+- `select` displays the numbered menu.
+- `PS3` changes the prompt message displayed below the menu.
+- Without defining `PS3`, Bash displays its default prompt: `#?`.
+
+**Remember:**
+
+- `select` = Displays the numbered menu.
+- `PS3` = Changes the message asking the user to select an option.
+
+**DevOps use case:** Customize interactive menus used for checking server status or managing services.
+
+--- 
+
 ## 22. Read a File Line by Line
 
 A `while` loop with `read` can process a text file one line at a time.
